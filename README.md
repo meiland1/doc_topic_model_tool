@@ -1,6 +1,6 @@
 # Topic Model Tool
 
-A desktop app for finding preliminary themes across interviews and other documents, then reading and coding the passages behind them. I built it for researchers who don't write code: you add your documents, press ▶ Find themes, and go straight to the passages worth reading closely.
+A desktop app for finding preliminary themes across interviews and other documents, then reading and coding the passages behind them. We built it for researchers who don't write code: you add your documents, press ▶ Find themes, and go straight to the passages worth reading closely.
 
 Everything runs on your computer. The installer includes the models it needs, the app works without an internet connection, and your documents never leave your machine.
 
@@ -73,9 +73,13 @@ Backups and safety copies aren't encrypted, so store them the way your research 
 
 Projects made with the 0.2 test versions don't open in 0.3. See the [changelog](CHANGELOG.md).
 
+## Team
+
+Our team divided the development of the Topic Model Tool across architecture, user experience, and quality assurance. Mason led the core backend architecture and primary frontend implementation—building the local topic modeling and Llama 3.1 theme-naming pipeline, SQLite project management, export workflows, and main interactive coding interface. Joshua led software testing, user-facing documentation, and interface design—developing the automated test suite and smoke-corpus validation, designing the UI layout and visual workflows, and creating the built-in Quick Guide and Help documentation so non-technical researchers can easily navigate the application. Both team members collaborated closely on user study facilitation, data analysis, and iterative refinements between study phases.
+
 ## Run from source
 
-I develop on Python 3.12. From the repository root:
+We develop on Python 3.12. From the repository root:
 
 ```bash
 python -m venv .venv
