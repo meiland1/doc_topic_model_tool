@@ -1,9 +1,5 @@
 # Changelog
 
-## Unreleased
-
-- **One way to rename themes.** Read & code had both "Adjust themes…" and "Suggest new names", and both opened the same dialog (Suggest new theme names is its first choice). The second button is gone.
-
 ## 0.3.0 — plainer app for researchers
 
 The redesign from `docs/FOUNDATION_PLAN.md`: plainer wording, a Quick guide, Read & code rebuilt around comments, simpler exports, and theme naming that says what went wrong.
@@ -76,6 +72,8 @@ Tested on Windows. The macOS build is made by the release workflow but hasn't be
 
 - **More efficient project search:** load document text only for full-text search candidates within the document filter, stop reading at the result limit, and retrieve theme offsets without building navigation previews.
 - **More predictable search:** Enter applies the latest query before opening a passage; immediate searches cancel pending duplicate searches. Comments respect theme filters, display theme tags, and stay grouped with their source document. Searches exceeding 500 matches explain how to narrow the results.
+
+- **One way to rename themes.** Read & code had both "Adjust themes…" and "Suggest new names", and both opened the same dialog (Suggest new theme names is its first choice). The second button is gone.
 
 ## 0.2.1 — fixes from testing on 44 interviews
 
