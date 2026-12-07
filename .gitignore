@@ -47,5 +47,4 @@ Thumbs.db
 /docs/benchmarks/
 /scripts/benchmark_*.py
 /scripts/export_source_snapshot.py
-/CHANGELOG.md
 /.python-version
