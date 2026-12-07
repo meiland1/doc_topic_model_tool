@@ -98,10 +98,11 @@ def test_saved_run_naming_controls_are_in_research_workspace(generated_workspace
     window = MainWindow()
     try:
         window._show_project(open_project(directory))
-        assert window.rename_run_button is window.workspace.name_run_button
-        assert window.workspace.isAncestorOf(window.rename_run_button)
+        # New names come from Adjust themes; there's no second button that opens the same dialog.
+        assert not hasattr(window.workspace, "name_run_button")
+        assert window.workspace.isAncestorOf(window.workspace.refine_button)
         assert window.workspace.isAncestorOf(window.refresh_models_button)
-        assert window.rename_run_button.isEnabled()
+        assert window.workspace.refine_button.isEnabled()
         assert window.workspace.run_id == run
     finally:
         window.close()

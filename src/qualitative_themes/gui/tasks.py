@@ -28,10 +28,6 @@ from qualitative_themes.gui.workers import AnalysisWorker
 
 
 class TasksMixin:
-    def name_selected_run(self):
-        if self.workspace.run_id:
-            self.start_refinement(operation="names")
-
     def refresh_visualization_runs(self, _index=None):
         if self.tabs.currentWidget() == self.visualizations and self.project and not self._analysis_worker:
             self.visualizations.reload_runs(self.workspace.run_id)

@@ -52,7 +52,6 @@ class LocalSetupMixin:
     def update_naming_controls(self, _index=-1):
         busy = self.busy
         self.visualizations.set_busy(busy)
-        self.rename_run_button.setEnabled(bool(self.project and self.workspace.run_id) and not busy)
         self.workspace.refine_button.setEnabled(bool(self.project and self.workspace.run_id) and not busy)
         self.workspace.review_proposal_button.setEnabled(bool(self.project and list_proposals(self.project.directory)) and not busy)
         self.workspace.run_choice.setEnabled(not busy)

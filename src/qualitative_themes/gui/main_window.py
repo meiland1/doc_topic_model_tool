@@ -123,8 +123,6 @@ class MainWindow(ProjectSessionMixin, DocumentsPageMixin, LocalSetupMixin, Tasks
         self.project_guide.action_requested.connect(self.guide_action)
         self.tabs.addTab(self.project_guide, strings.TAB_HELP)
         self._build_documents_tab(tab_layout)
-        self.rename_run_button = self.workspace.name_run_button
-        self.rename_run_button.clicked.connect(self.name_selected_run)
         self.ollama_model_choice = self.workspace.ollama_model_choice
         self.refresh_models_button = self.workspace.refresh_models_button
         self.refresh_models_button.clicked.connect(self.refresh_ollama_models)

@@ -57,7 +57,7 @@ With the naming model installed, a local language model (Llama 3.1 8B) suggests 
 
 To add the model later, open **Setup details** on the start screen, choose **Add theme-naming model…**, and pick the `.tmtpack.001` file (the other parts must be in the same folder).
 
-If naming fails, the status line says why. The usual cause is not enough free memory, so close other large programs and choose **Suggest new names** again. On a computer without a suitable graphics card, naming runs on the processor; it's slower, and the app gives a time estimate for large runs.
+If naming fails, the status line says why. The usual cause is not enough free memory, so close other large programs, then choose **Adjust themes… → Suggest new theme names**. On a computer without a suitable graphics card, naming runs on the processor; it's slower, and the app gives a time estimate for large runs.
 
 Llama 3.1 is licensed under the Llama 3.1 Community License, Copyright © Meta Platforms, Inc. Built with Llama.
 
@@ -93,4 +93,4 @@ Add `--skip-engine` to `fetch_resources.py` if you'd rather use an Ollama you al
 
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how the code fits together. Start here if you're new to it.
 - [docs/BUILDING.md](docs/BUILDING.md): building the installers and model packs.
-- [CHANGELOG.md](CHANGELOG.md): what changed in each version.
+- [CHANGELOG.md](CHANGELOG.md): what changed in each version.

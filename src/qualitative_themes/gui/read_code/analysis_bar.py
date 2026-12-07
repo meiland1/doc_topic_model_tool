@@ -25,7 +25,9 @@ NO_ANALYSIS_STATUS = "No analysis: only themes and coding you added"
 
 class AnalysisBarMixin:
     def _build_analysis_header(self, outer):
-        """One row above the panels: Showing [analysis], Adjust themes, names, reviewed %, and ⋯.
+        """One row above the panels: Showing [analysis], Adjust themes, reviewed %, and ⋯.
+
+        New names are the first choice inside Adjust themes, so there's no separate button for them.
 
         Rename, History and Review adjusted themes stay as (hidden) buttons
         because MainWindow connects to and enables them; the ⋯ menu forwards to
@@ -40,9 +42,6 @@ class AnalysisBarMixin:
         self.refine_button = QPushButton(strings.ADJUST_THEMES + "…")
         self.refine_button.setEnabled(False)
         bar.addWidget(self.refine_button)
-        self.name_run_button = QPushButton("Suggest new names")
-        self.name_run_button.setEnabled(False)
-        bar.addWidget(self.name_run_button)
         self.reviewed_label = QLabel("")
         self.reviewed_label.setObjectName("quiet")
         self.reviewed_label.setToolTip("Share of this analysis's passages you have stepped through or marked.")

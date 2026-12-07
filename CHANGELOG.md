@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **One way to rename themes.** Read & code had both "Adjust themes…" and "Suggest new names", and both opened the same dialog (Suggest new theme names is its first choice). The second button is gone.
+
 ## 0.3.0 — plainer app for researchers
 
 The redesign from `docs/FOUNDATION_PLAN.md`: plainer wording, a Quick guide, Read & code rebuilt around comments, simpler exports, and theme naming that says what went wrong.
