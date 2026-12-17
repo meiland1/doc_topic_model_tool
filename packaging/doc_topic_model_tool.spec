@@ -13,7 +13,11 @@ APP_NAME = "Topic Model Tool"
 VERSION = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
 
 datas, binaries, hiddenimports = [], [], []
-for package in ["sentence_transformers", "transformers", "tokenizers", "bertopic", "umap",
+# kernels: transformers 5.27+ imports it whenever a model loads, and kernels reads
+# _internals/python_depends.json at import. PyInstaller only finds its code, so
+# without collect_all the packaged app fails with "Cannot load dependency data,
+# is `kernels` correctly installed?" (0.3.0 shipped like that).
+for package in ["sentence_transformers", "transformers", "kernels", "tokenizers", "bertopic", "umap",
                 "hdbscan", "pynndescent", "sklearn", "plotly", "fitz", "openpyxl", "docx"]:
     try:
         d, b, h = collect_all(package)

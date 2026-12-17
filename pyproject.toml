@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "doc-topic-model-tool"
-version = "0.3.0"
+version = "0.3.1"
 description = "Offline qualitative document coding and theme discovery"
 requires-python = ">=3.12,<3.14"
 dependencies = ["PySide6>=6.8,<7", "pymupdf>=1.24,<2", "python-docx>=1.1,<2", "openpyxl>=3.1,<4"]

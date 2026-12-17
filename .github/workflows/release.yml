@@ -44,6 +44,14 @@ jobs:
           pip install -e ".[analysis,build]"
       - run: python scripts/fetch_resources.py
       - run: pyinstaller packaging/doc_topic_model_tool.spec --noconfirm
+      # Run the packaged app's self-test: tests against the source tree can't catch a
+      # file PyInstaller left out (0.3.0 shipped without kernels' data file).
+      - name: Self-test the packaged app
+        env: { DOC_TOPIC_MODEL_SELF_TEST_OUT: "${{ runner.temp }}/self-test.json" }
+        run: |
+          $p = Start-Process -FilePath "dist\Topic Model Tool\Topic Model Tool.exe" -ArgumentList "--self-test" -Wait -PassThru
+          if (Test-Path $env:DOC_TOPIC_MODEL_SELF_TEST_OUT) { Get-Content $env:DOC_TOPIC_MODEL_SELF_TEST_OUT }
+          if ($p.ExitCode -ne 0) { throw "The packaged app failed its self-test (exit code $($p.ExitCode))." }
       - name: Build installer
         run: |
           choco install innosetup -y --no-progress
@@ -72,6 +80,13 @@ jobs:
       - run: pip install -e ".[analysis,build]"
       - run: python scripts/fetch_resources.py
       - run: pyinstaller packaging/doc_topic_model_tool.spec --noconfirm
+      - name: Self-test the packaged app
+        env: { DOC_TOPIC_MODEL_SELF_TEST_OUT: "${{ runner.temp }}/self-test.json" }
+        run: |
+          status=0
+          "dist/Topic Model Tool.app/Contents/MacOS/Topic Model Tool" --self-test || status=$?
+          cat "$DOC_TOPIC_MODEL_SELF_TEST_OUT" || true
+          [ "$status" -eq 0 ] || { echo "The packaged app failed its self-test (exit $status)."; exit 1; }
       - name: Build disk image (ad-hoc signed)
         run: |
           version="${GITHUB_REF_NAME#v}"

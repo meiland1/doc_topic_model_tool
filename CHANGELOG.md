@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.3.1
+- **Find themes works in the installed app again.** 0.3.0's installer left out a data file that a newer version of the transformers library needs, so every analysis failed with "Cannot load dependency data, is `kernels` correctly installed?". Running from source wasn't affected. The release build now runs the installed app's self-test before publishing.
+
 ## 0.3.0 — plainer app for researchers
 
 The redesign from `docs/FOUNDATION_PLAN.md`: plainer wording, a Quick guide, Read & code rebuilt around comments, simpler exports, and theme naming that says what went wrong.

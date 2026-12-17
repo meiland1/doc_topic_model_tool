@@ -12,7 +12,9 @@ is always stopped on exit.
 """
 import argparse
 import json
+import os
 import sys
+from pathlib import Path
 
 # Offline by construction: set before any ML library can be imported.
 from qualitative_themes.runtime.offline import enable_offline_mode
@@ -49,7 +51,11 @@ def self_test() -> int:
     results["default_naming_model"] = {"name": DEFAULT_NAMING_MODEL,
                                        "installed": DEFAULT_NAMING_MODEL in results["naming_models"]}
     engine.stop()
-    print(json.dumps(results, indent=2))
+    report = json.dumps(results, indent=2)
+    print(report)
+    # The packaged app has no console, so CI asks for the report in a file too.
+    if os.environ.get("DOC_TOPIC_MODEL_SELF_TEST_OUT"):
+        Path(os.environ["DOC_TOPIC_MODEL_SELF_TEST_OUT"]).write_text(report, encoding="utf-8")
     return 0 if results["embedding"]["ok"] and results["engine"]["ok"] else 1
 
 
